@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERSONNALISATION - E-Commerce Personnalisé</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎨 CustomShop</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">ACCUEIL</a></li>
+                <li><a href="produits.html">NOS PRODUITS</a></li>
+                <li><a href="personnalisation.html" class="active">PERSONNALISATION</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Personnalisez Votre Produit</h1>
+            <p>Importez vos photos et créez un design unique</p>
+        </div>
+    </section>
+
+    <!-- Personalization Section -->
+    <section class="personalization-section">
+        <div class="container">
+            <div class="personalization-container">
+                <!-- Left Panel: Controls -->
+                <div class="controls-panel">
+                    <h2>Options de Personnalisation</h2>
+                    
+                    <!-- Product Selection -->
+                    <div class="control-group">
+                        <label for="product-select">Sélectionner un produit :</label>
+                        <select id="product-select" class="form-control">
+                            <option value="tshirt">T-Shirt</option>
+                            <option value="hoodie">Hoodie</option>
+                            <option value="sweat">Sweat</option>
+                            <option value="shop">Shop</option>
+                            <option value="flex">Produit Flex</option>
+                        </select>
+                    </div>
+
+                    <!-- Color Selection -->
+                    <div class="control-group">
+                        <label>Couleur du produit :</label>
+                        <div class="color-picker">
+                            <div class="color-option" data-color="white" style="background-color: #ffffff;"></div>
+                            <div class="color-option" data-color="black" style="background-color: #000000;"></div>
+                            <div class="color-option" data-color="blue" style="background-color: #0066cc;"></div>
+                            <div class="color-option" data-color="red" style="background-color: #cc0000;"></div>
+                            <div class="color-option" data-color="green" style="background-color: #009900;"></div>
+                            <div class="color-option" data-color="gray" style="background-color: #808080;"></div>
+                            <div class="color-option" data-color="pink" style="background-color: #ff69b4;"></div>
+                            <div class="color-option" data-color="yellow" style="background-color: #ffcc00;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="control-group">
+                        <label>Importer une photo :</label>
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            <div class="upload-content">
+                                <p>📷 Cliquez pour importer</p>
+                                <p class="upload-hint">ou glissez-déposez votre image</p>
+                            </div>
+                        </div>
+                        <div id="uploaded-image-preview" class="uploaded-preview"></div>
+                    </div>
+
+                    <!-- Design Options -->
+                    <div class="control-group">
+                        <label>Position du design :</label>
+                        <select id="position-select" class="form-control">
+                            <option value="center">Centre</option>
+                            <option value="top">Haut</option>
+                            <option value="bottom">Bas</option>
+                            <option value="left">Gauche</option>
+                            <option value="right">Droite</option>
+                        </select>
+                    </div>
+
+                    <!-- Size Controls -->
+                    <div class="control-group">
+                        <label>Taille du design :</label>
+                        <input type="range" id="size-slider" min="50" max="200" value="100" class="slider">
+                        <span id="size-value">100%</span>
+                    </div>
+
+                    <!-- Rotation -->
+                    <div class="control-group">
+                        <label>Rotation :</label>
+                        <input type="range" id="rotation-slider" min="0" max="360" value="0" class="slider">
+                        <span id="rotation-value">0°</span>
+                    </div>
+
+                    <!-- Opacity -->
+                    <div class="control-group">
+                        <label>Opacité :</label>
+                        <input type="range" id="opacity-slider" min="0" max="100" value="100" class="slider">
+                        <span id="opacity-value">100%</span>
+                    </div>
+
+                    <!-- Reset Button -->
+                    <button id="reset-btn" class="btn-reset">Réinitialiser</button>
+
+                    <!-- Add to Cart -->
+                    <button id="add-to-cart" class="btn-cart"><span>Ajouter au Panier</span></button>
+                </div>
+
+                <!-- Right Panel: Preview -->
+                <div class="preview-panel">
+                    <h2>Aperçu</h2>
+                    <div class="preview-container">
+                        <div id="product-preview" class="product-preview">
+                            <div id="design-overlay" class="design-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="preview-info">
+                        <p><strong>Produit :</strong> <span id="preview-product-name">T-Shirt</span></p>
+                        <p><strong>Couleur :</strong> <span id="preview-color-name">Blanc</span></p>
+                        <p><strong>Prix :</strong> <span id="preview-price">29,99 €</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>Comment personnaliser votre produit :</h3>
+                <ol>
+                    <li>Sélectionnez le type de produit que vous souhaitez personnaliser</li>
+                    <li>Choisissez la couleur de votre produit</li>
+                    <li>Importez votre photo ou design en cliquant sur la zone de téléchargement</li>
+                    <li>Ajustez la position, la taille, la rotation et l'opacité de votre design</li>
+                    <li>Visualisez le résultat en temps réel dans l'aperçu</li>
+                    <li>Ajoutez votre produit personnalisé au panier</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CustomShop. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
